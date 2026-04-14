@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="48" height="48" rx="12" fill="url(#bg)"/>
+  <rect width="48" height="48" rx="12" fill="url(#bg)" opacity="0.15"/>
+
+  <!-- Route path: three nodes connected by lines -->
+  <!-- Node A (top-left) -->
+  <circle cx="12" cy="14" r="4" fill="#03060f" opacity="0.9"/>
+  <circle cx="12" cy="14" r="2.2" fill="#2dd4bf" filter="url(#glow)"/>
+
+  <!-- Node B (top-right) -->
+  <circle cx="36" cy="14" r="4" fill="#03060f" opacity="0.9"/>
+  <circle cx="36" cy="14" r="2.2" fill="#a78bfa" filter="url(#glow)"/>
+
+  <!-- Node C (bottom-center) -->
+  <circle cx="24" cy="36" r="4" fill="#03060f" opacity="0.9"/>
+  <circle cx="24" cy="36" r="2.2" fill="#34d399" filter="url(#glow)"/>
+
+  <!-- Edges -->
+  <line x1="12" y1="14" x2="36" y2="14" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <line x1="36" y1="14" x2="24" y2="36" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <!-- Optimal path highlight A→C -->
+  <line x1="12" y1="14" x2="24" y2="36" stroke="white" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- Arrow head on optimal path -->
+  <polygon points="24,36 20,29 28,29" fill="white" opacity="0.9"/>
+
+  <!-- IQ text -->
+  <text x="30" y="44" font-family="Inter,system-ui,sans-serif" font-size="7" font-weight="800"
+        fill="rgba(255,255,255,0.55)" letter-spacing="0.5">IQ</text>
+</svg>
